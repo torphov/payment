@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Оплата</title>
+
+<style>
+
+body{
+
+background:#f5f5f5;
+font-family:Arial;
+text-align:center;
+margin-top:70px;
+
+}
+
+h1{
+
+margin-bottom:50px;
+
+}
+
+.button{
+
+display:block;
+
+width:300px;
+
+margin:20px auto;
+
+padding:20px;
+
+background:#2f80ed;
+
+color:white;
+
+text-decoration:none;
+
+font-size:22px;
+
+border-radius:15px;
+
+}
+
+.button:hover{
+
+background:#1b5dbd;
+
+}
+
+.card{
+
+background:white;
+
+width:320px;
+
+margin:auto;
+
+padding:25px;
+
+border-radius:15px;
+
+box-shadow:0 0 15px rgba(0,0,0,.1);
+
+display:none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Выберите способ оплаты</h1>
+
+<a class="button" href="#" onclick="phone()">📱 По номеру телефона</a>
+
+<a class="button" href="#" onclick="card()">💳 По номеру карты</a>
+
+<div class="card" id="info">
+
+</div>
+
+<script>
+
+function phone(){
+
+document.getElementById("info").style.display="block";
+
+document.getElementById("info").innerHTML=
+
+"<h2>Перевод по телефону</h2><p>+7 (926) 000-93-05</p>";
+
+}
+
+function card(){
+
+document.getElementById("info").style.display="block";
+
+document.getElementById("info").innerHTML=
+
+"<h2>Перевод по карте</h2><p>2200 7013 2965 7982</p>";
+
+}
+
+</script>
+
+</body>
+
+</html>
