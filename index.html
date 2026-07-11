@@ -2,68 +2,231 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Оплата</title>
 
 <style>
 
-body{
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
 
-background:#f5f5f5;
-font-family:Arial;
-text-align:center;
-margin-top:70px;
+body{
+background:#121212;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+
+.container{
+
+width:100%;
+max-width:420px;
+
+background:#1d1d1d;
+
+border-radius:25px;
+
+padding:30px;
+
+box-shadow:0 15px 40px rgba(0,0,0,.35);
 
 }
 
 h1{
 
-margin-bottom:50px;
+text-align:center;
+
+margin-bottom:8px;
+
+font-size:30px;
 
 }
 
-.button{
+.subtitle{
 
-display:block;
+text-align:center;
 
-width:300px;
+color:#b5b5b5;
 
-margin:20px auto;
+margin-bottom:35px;
 
-padding:20px;
+}
 
-background:#2f80ed;
+.bank-icons{
+
+display:flex;
+
+justify-content:center;
+
+gap:12px;
+
+margin-bottom:35px;
+
+flex-wrap:wrap;
+
+}
+
+.bank{
+
+padding:8px 15px;
+
+background:#292929;
+
+border-radius:30px;
+
+font-size:14px;
+
+}
+
+button{
+
+width:100%;
+
+border:none;
+
+cursor:pointer;
+
+padding:18px;
+
+font-size:18px;
+
+border-radius:16px;
+
+margin-bottom:15px;
+
+transition:.25s;
+
+font-weight:bold;
+
+}
+
+.phone{
+
+background:#3b82f6;
 
 color:white;
-
-text-decoration:none;
-
-font-size:22px;
-
-border-radius:15px;
-
-}
-
-.button:hover{
-
-background:#1b5dbd;
 
 }
 
 .card{
 
-background:white;
+background:#22c55e;
 
-width:320px;
+color:white;
 
-margin:auto;
+}
 
-padding:25px;
+button:hover{
 
-border-radius:15px;
+transform:scale(1.02);
 
-box-shadow:0 0 15px rgba(0,0,0,.1);
+}
+
+.info{
 
 display:none;
+
+margin-top:20px;
+
+background:#292929;
+
+padding:20px;
+
+border-radius:18px;
+
+}
+
+.info h2{
+
+margin-bottom:15px;
+
+}
+
+.data{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+background:#202020;
+
+padding:14px;
+
+border-radius:12px;
+
+margin-top:12px;
+
+word-break:break-word;
+
+}
+
+.copy{
+
+background:#444;
+
+padding:8px 12px;
+
+border-radius:8px;
+
+font-size:14px;
+
+cursor:pointer;
+
+margin-left:10px;
+
+white-space:nowrap;
+
+}
+
+.copy:hover{
+
+background:#666;
+
+}
+
+.toast{
+
+position:fixed;
+
+bottom:30px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+background:#22c55e;
+
+color:white;
+
+padding:14px 20px;
+
+border-radius:12px;
+
+display:none;
+
+font-weight:bold;
+
+}
+
+.footer{
+
+margin-top:30px;
+
+text-align:center;
+
+color:#8a8a8a;
+
+font-size:13px;
 
 }
 
@@ -73,40 +236,117 @@ display:none;
 
 <body>
 
-<h1>Выберите способ оплаты</h1>
+<div class="container">
 
-<a class="button" href="#" onclick="phone()">📱 По номеру телефона</a>
+<h1>💸 Оплата</h1>
 
-<a class="button" href="#" onclick="card()">💳 По номеру карты</a>
+<div class="subtitle">
+Выберите удобный способ перевода
+</div>
 
-<div class="card" id="info">
+<div class="bank-icons">
 
+<div class="bank">🏦 Сбер</div>
+
+<div class="bank">🏦 Т-Банк</div>
+
+<div class="bank">🏦 ВТБ</div>
+
+<div class="bank">🏦 Альфа</div>
+
+</div>
+
+<button class="phone" onclick="showPhone()">
+📱 Перевод по телефону
+</button>
+
+<button class="card" onclick="showCard()">
+💳 Перевод по карте
+</button>
+
+<div class="info" id="info"></div>
+
+<div class="footer">
+Спасибо за поддержку ❤️
+</div>
+
+</div>
+
+<div class="toast" id="toast">
+Скопировано ✔
 </div>
 
 <script>
 
-function phone(){
+function copied(){
 
-document.getElementById("info").style.display="block";
+let toast=document.getElementById("toast");
 
-document.getElementById("info").innerHTML=
+toast.style.display="block";
 
-"<h2>Перевод по телефону</h2><p>+7 (926) 000-93-05</p>";
+setTimeout(()=>{
+toast.style.display="none";
+},1800);
 
 }
 
-function card(){
+function copy(text){
+
+navigator.clipboard.writeText(text);
+
+copied();
+
+}
+
+function showPhone(){
 
 document.getElementById("info").style.display="block";
 
-document.getElementById("info").innerHTML=
+document.getElementById("info").innerHTML=`
 
-"<h2>Перевод по карте</h2><p>2200 7013 2965 7982</p>";
+<h2>📱 Перевод по телефону</h2>
+
+<div class="data">
+
+<span>+7 (926) 000 93 05</span>
+
+<div class="copy" onclick="copy('+7 926 000 93 05')">
+
+Копировать
+
+</div>
+
+</div>
+
+`;
+
+}
+
+function showCard(){
+
+document.getElementById("info").style.display="block";
+
+document.getElementById("info").innerHTML=`
+
+<h2>💳 Перевод по карте</h2>
+
+<div class="data">
+
+<span>2200 7013 2965 7982</span>
+
+<div class="copy" onclick="copy('2200000000000000')">
+
+Копировать
+
+</div>
+
+</div>
+
+`;
 
 }
 
 </script>
 
 </body>
-
 </html>
